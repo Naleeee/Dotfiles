@@ -11,7 +11,7 @@ repo=${repo/#\~/$HOME}
 session=Dash
 tmux has-session -t "=$session" 2>/dev/null || session=$(tmux display-message -p '#{session_name}')
 
-prompt="/code-review-and-quality PR#$pr. Ensure the review standards match @$HOME/.claude/CODE_REVIEW_STANDARDS.md. Post recommended changed as 1 line for the file that need edition with its full path, and another line with the line(s) where to post the comment follow by a short 1 line comment to post for the change always in english"
+prompt="/code-review-and-quality PR#$pr. Ensure the review standards match @$HOME/.claude/CODE_REVIEW_STANDARDS.md."
 
 exec wt -C "$repo" switch "pr:$pr" --no-cd \
   -x sh -- -c '
